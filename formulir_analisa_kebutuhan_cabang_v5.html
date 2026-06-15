@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulir Analisa Kebutuhan Cabang</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f4f6f9; color: #1a1a2e; padding: 2rem 1rem; min-height: 100vh; }
+    .fw { max-width: 680px; margin: 0 auto; padding-bottom: 3rem; }
+    .fh { background: #1a3a5c; border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.25rem; }
+    .fh h1 { color: #fff; font-size: 18px; font-weight: 600; }
+    .sec { background: #fff; border: 1px solid #e4e8ef; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .field { margin-bottom: 1rem; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { display: block; font-size: 13px; font-weight: 500; color: #333; margin-bottom: 6px; }
+    .req { color: #e24b4a; margin-left: 2px; }
+    .field select, .field input[type="text"], .field textarea {
+      width: 100%; padding: 9px 12px; font-size: 14px; font-family: inherit;
+      border: 1px solid #d0d5dd; border-radius: 8px; background: #fff; color: #1a1a2e;
+      outline: none; transition: border-color 0.15s;
+    }
+    .field select:focus, .field input:focus, .field textarea:focus { border-color: #1a3a5c; }
+    .field textarea { min-height: 80px; resize: vertical; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hint { font-size: 12px; color: #888; margin-bottom: 12px; }
+    .ki { border: 1px solid #e4e8ef; border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
+    .kh { display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: #f8f9fb; cursor: pointer; user-select: none; }
+    .kh input[type="checkbox"] { width: 16px; height: 16px; accent-color: #1a3a5c; flex-shrink: 0; }
+    .kh-label { flex: 1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .kh-title { font-size: 14px; font-weight: 500; color: #1a1a2e; }
+    .kh .chev { font-size: 18px; color: #aaa; transition: transform 0.2s; line-height: 1; flex-shrink: 0; }
+    .kb { padding: 14px; border-top: 1px solid #e4e8ef; display: none; }
+    .kb.open { display: block; }
+    .kb .field { margin-bottom: 10px; }
+    .kb .field:last-child { margin-bottom: 0; }
+
+    /* Sub-bagian badge */
+    .subbag-badge { display: inline-flex; align-items: center; font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+    .sb-penjualan { background: #e6eef5; color: #1a3a5c; }
+    .sb-riset { background: #e6f1fb; color: #185fa5; }
+    .sb-hubpel { background: #eaf3de; color: #3b6d11; }
+    .sb-promosi { background: #faeeda; color: #854f0b; }
+
+    /* New badge */
+    .new-badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 10px; background: #e6f1fb; color: #185fa5; border: 1px solid #b5d4f4; font-weight: 500; }
+
+    /* Priority buttons */
+    .prow { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pb { font-size: 12px; padding: 5px 14px; border-radius: 20px; border: 1px solid #d0d5dd; background: #fff; color: #666; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .pb:hover { background: #f0f0f0; }
+    .pb.pt { background: #fcebeb; border-color: #e24b4a; color: #a32d2d; }
+    .pb.ps { background: #faeeda; border-color: #ba7517; color: #854f0b; }
+    .pb.pr { background: #eaf3de; border-color: #3b6d11; color: #3b6d11; }
+
+    /* SLA info */
+    .sla-info { display: none; margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #f0f7ff; border: 1px solid #bfdbfe; font-size: 11px; color: #185fa5; }
+    .sla-info.visible { display: block; }
+
+    /* Gap knowledge grid */
+    .gap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .gap-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #e4e8ef; border-radius: 8px; background: #f8f9fb; font-size: 13px; color: #1a1a2e; cursor: pointer; transition: all 0.15s; }
+    .gap-item input[type="checkbox"] { width: 14px; height: 14px; accent-color: #1a3a5c; flex-shrink: 0; }
+    .gap-item:hover { border-color: #1a3a5c; }
+    .gap-placeholder { font-size: 12px; color: #888; font-style: italic; padding: 8px 0; }
+
+    /* Submit */
+    .sub-btn { width: 100%; padding: 13px; background: #1a3a5c; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 0.5rem; font-family: inherit; transition: background 0.15s; }
+    .sub-btn:hover { background: #14304f; }
+
+    @media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } .gap-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="fw">
+  <div class="fh"><h1>Formulir Analisa Kebutuhan Cabang</h1></div>
+
+  <!-- Identitas -->
+  <div class="sec">
+    <div class="row2">
+      <div class="field">
+        <label>Nama cabang <span class="req">*</span></label>
+        <select>
+          <option value="">Pilih cabang</option>
+          <option>Cabang Padang</option><option>Cabang Medan</option><option>Cabang Dumai</option>
+          <option>Cabang Pekanbaru</option><option>Cabang Bengkulu</option><option>Cabang Jambi</option>
+          <option>Cabang Batam</option><option>Cabang Palembang</option><option>Cabang Bandar Lampung</option>
+          <option>Cabang Cilegon</option><option>Cabang Jakarta</option><option>Cabang Bekasi</option>
+          <option>Cabang Bandung</option><option>Cabang Cirebon</option><option>Cabang Cilacap</option>
+          <option>Cabang Pontianak</option><option>Cabang Semarang</option><option>Cabang Surabaya</option>
+          <option>Cabang Banjarmasin</option><option>Cabang Denpasar</option><option>Cabang Batu Licin</option>
+          <option>Cabang Balikpapan</option><option>Cabang Samarinda</option><option>Cabang Bontang</option>
+          <option>Cabang Sangatta</option><option>Cabang Tarakan</option><option>Cabang Makassar</option>
+          <option>Cabang Kendari</option><option>Cabang Timika</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Periode pelaporan <span class="req">*</span></label>
+        <select>
+          <option value="">Pilih periode</option>
+          <option>Triwulan I (Jan–Mar)</option>
+          <option>Triwulan II (Apr–Jun)</option>
+          <option>Triwulan III (Jul–Sep)</option>
+          <option>Triwulan IV (Okt–Des)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kendala -->
+  <div class="sec">
+    <p class="hint">Centang kategori kendala yang relevan, lalu isi detail dan prioritasnya.</p>
+
+    <!-- 1. Manpower -->
+    <div class="ki">
+      <div class="kh" onclick="tog(this)">
+        <input type="checkbox" onclick="event.stopPropagation();chk(this)" />
+        <div class="kh-label">
+          <span class="kh-title">Manpower / SDM</span>
+          <span class="subbag-badge sb-penjualan">Penjualan</span>
+        </div>
+        <span class="chev">›</span>
+      </div>
+      <div class="kb">
+        <div class="field"><label>Jenis kendala</label>
+          <select><option value="">Pilih jenis</option><option>Kurang personil</option><option>Kurang kompetensi teknis</option><option>Kurang kompetensi sales</option><option>Double role / beban kerja tinggi</option><option>Rekrutmen sulit</option><option>Lainnya</option></select>
+        </div>
+        <div class="field"><label>Deskripsi kendala</label><textarea placeholder="Jelaskan secara spesifik..."></textarea></div>
+        <div class="field"><label>Support yang dibutuhkan dari PPK</label><textarea placeholder="Apa yang diharapkan dari PPK?"></textarea></div>
+        <div class="field">
+          <label>Prioritas</label>
+          <div class="prow">
+            <button class="pb" onclick="sp(this,'pt')">Tinggi</button>
+            <button class="pb" onclick="sp(this,'ps')">Sedang</button>
+            <button class="pb" onclick="sp(this,'pr')">Rendah</button>
+          </div>
+          <div class="sla-info" id="sla-1"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Kompetensi Sales -->
+    <div class="ki">
+      <div class="kh" onclick="tog(this)">
+        <input type="checkbox" onclick="event.stopPropagation();chk(this)" />
+        <div class="kh-label">
+          <span class="kh-title">Kompetensi sales</span>
+          <span class="subbag-badge sb-penjualan">Penjualan</span>
+          <span class="new-badge">+ gap knowledge</span>
+        </div>
+        <span class="chev">›</span>
+      </div>
+      <div class="kb">
+        <div class="field"><label>Jenis kendala</label>
+          <select><option value="">Pilih jenis</option><option>Kurang product knowledge</option><option>Kurang teknik selling</option><option>Kurang pemahaman CRM</option><option>Kurang kemampuan key account management</option><option>Kurang sertifikasi kompetensi</option><option>Lainnya</option></select>
+        </div>
+        <div class="field"><label>Deskripsi kendala</label><textarea placeholder="Jelaskan secara spesifik..."></textarea></div>
+        <div class="field">
+          <label>Portofolio jasa yang kurang dikuasai sales <span class="req">*</span></label>
+          <p class="hint">Centang semua jasa yang masih menjadi gap knowledge di cabang ini</p>
+          <div class="gap-grid">
+            <p class="gap-placeholder">Daftar jasa akan ditambahkan setelah data portofolio tersedia</p>
+          </div>
+        </div>
+        <div class="field"><label>Support yang dibutuhkan dari PPK</label><textarea placeholder="Apa yang diharapkan dari PPK?"></textarea></div>
+        <div class="field">
+          <label>Prioritas</label>
+          <div class="prow">
+            <button class="pb" onclick="sp(this,'pt')">Tinggi</button>
+            <button class="pb" onclick="sp(this,'ps')">Sedang</button>
+            <button class="pb" onclick="sp(this,'pr')">Rendah</button>
+          </div>
+          <div class="sla-info" id="sla-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Alat & Equipment -->
+    <div class="ki">
+      <div class="kh" onclick="tog(this)">
+        <input type="checkbox" onclick="event.stopPropagation();chk(this)" />
+        <div class="kh-label">
+          <span class="kh-title">Alat & equipment</span>
+          <span class="subbag-badge sb-penjualan">Penjualan</span>
+        </div>
+        <span class="chev">›</span>
+      </div>
+      <div class="kb">
+        <div class="field"><label>Jenis kendala</label>
+          <select><option value="">Pilih jenis</option><option>Kekurangan alat NDT</option><option>Kekurangan alat laboratorium</option><option>Kekurangan kendaraan operasional</option><option>Kekurangan laptop / perangkat IT</option><option>Biaya mobilisasi alat tinggi</option><option>Perlu sistem monitoring resource</option><option>Lainnya</option></select>
+        </div>
+        <div class="field"><label>Deskripsi kendala</label><textarea placeholder="Jelaskan secara spesifik..."></textarea></div>
+        <div class="field"><label>Support yang dibutuhkan dari PPK</label><textarea placeholder="Apa yang diharapkan dari PPK?"></textarea></div>
+        <div class="field">
+          <label>Prioritas</label>
+          <div class="prow">
+            <button class="pb" onclick="sp(this,'pt')">Tinggi</button>
+            <button class="pb" onclick="sp(this,'ps')">Sedang</button>
+            <button class="pb" onclick="sp(this,'pr')">Rendah</button>
+          </div>
+          <div class="sla-info" id="sla-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Akreditasi -->
+    <div class="ki">
+      <div class="kh" onclick="tog(this)">
+        <input type="checkbox" onclick="event.stopPropagation();chk(this)" />
+        <div class="kh-label">
+          <span class="kh-title">Akreditasi & legalitas</span>
+          <span class="subbag-badge sb-penjualan">Penjualan</span>
+        </div>
+        <span class="chev">›</span>
+      </div>
+      <div class="kb">
+        <div class="field"><label>Jenis kendala</label>
+          <select><option value="">Pilih jenis</option><option>Belum memiliki akreditasi laboratorium</option><option>Akreditasi / sertifikasi akan expired</option><option>Perlu perluasan ruang lingkup akreditasi</option><option>Kendala perizinan (e-procurement, TKDN, dll)</option><option>Lainnya</option></select>
+        </div>
+        <div class="field"><label>Deskripsi kendala</label><textarea placeholder="Jelaskan secara spesifik..."></textarea></div>
+        <div class="field"><label>Support yang dibutuhkan dari PPK</label><textarea placeholder="Apa yang diharapkan dari PPK?"></textarea></div>
+        <div class="field">
+          <label>Prioritas</label>
+          <div class="prow">
+            <button class="pb" onclick="sp(this,'pt')">Tinggi</button>
+            <button class="pb" onclick="sp(this,'ps')">Sedang</button>
+            <button class="pb" onclick="sp(this,'pr')">Rendah</button>
+          </div>
+          <div class="sla-info" id="sla-4"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Data Market -->
+    <div class="ki">
+      <div class="kh" onclick="tog(this)">
+        <input type="checkbox" onclick="event.stopPropagation();chk(this)" />
+        <div class="kh-label">
+          <span class="kh-title">Data market & riset</span>
+          <span class="subbag-badge sb-riset">Riset Pemasaran</span>
+        </div>
+        <span class="chev">›</span>
+      </div>
+      <div class="kb">
+        <div class="field"><label>Data yang dibutuhkan</label>
+          <select><option value="">Pilih jenis</option><option>Market size & potensi wilayah</option><option>Data kompetitor</option><option>Data customer winback</option><option>Mapping potensi cross-selling & up-selling</option><option>Company list / potential customer</option><option>Data pricing kompetitor</option><option>Lainnya</option></select>
+        </div>
+        <div class="field"><label>Deskripsi kebutuhan</label><textarea placeholder="Jelaskan data apa yang dibutuhkan dan untuk keperluan apa..."></textarea></div>
+        <div class="field"><label>Support yang dibutuhkan dari PPK</label><textarea placeholder="Apa yang diharapkan dari PPK?"></textarea></div>
+        <div class="field">
+          <label>Prioritas</label>
+          <div class="prow">
+            <button class="pb" onclick="sp(this,'pt')">Tinggi</button>
+            <button class="pb" onclick="sp(this,'ps')">Sedang</button>
+            <button class="pb" onclick="sp(this,'pr')">Rendah</button>
+          </div>
+          <div class="sla-info" id="sla-5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Persaingan Harga -->
+    <div class="ki">
+      <div class="kh" onclick="tog(this)">
+        <input type="checkbox" onclick="event.stopPropagation();chk(this)" />
+        <div class="kh-label">
+          <span class="kh-title">Persaingan harga</span>
+          <span class="subbag-badge sb-riset">Riset Pemasaran</span>
+        </div>
+        <span class="chev">›</span>
+      </div>
+      <div class="kb">
+        <div class="field"><label>Jenis kendala</label>
+          <select><option value="">Pilih jenis</option><option>Kalah harga dengan kompetitor eksternal</option><option>Persaingan harga internal antar cabang</option><option>Margin terlalu ketat untuk bersaing</option><option>Strategi pricing kurang fleksibel</option><option>Lainnya</option></select>
+        </div>
+        <div class="field"><label>Deskripsi kendala</label><textarea placeholder="Jelaskan secara spesifik, termasuk nama kompetitor jika relevan..."></textarea></div>
+        <div class="field"><label>Support yang dibutuhkan dari PPK</label><textarea placeholder="Apa yang diharapkan dari PPK?"></textarea></div>
+        <div class="field">
+          <label>Prioritas</label>
+          <div class="prow">
+            <button class="pb" onclick="sp(this,'pt')">Tinggi</button>
+            <button class="pb" onclick="sp(this,'ps')">Sedang</button>
+            <button class="pb" onclick="sp(this,'pr')">Rendah</button>
+          </div>
+          <div class="sla-info" id="sla-6"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Engagement KP Pelanggan -->
+    <div class="ki">
+      <div class="kh" onclick="tog(this)">
+        <input type="checkbox" onclick="event.stopPropagation();chk(this)" />
+        <div class="kh-label">
+          <span class="kh-title">Engagement kantor pusat pelanggan</span>
+          <span class="subbag-badge sb-hubpel">Hubungan Pelanggan</span>
+        </div>
+        <span class="chev">›</span>
+      </div>
+      <div class="kb">
+        <div class="field"><label>Jenis kendala</label>
+          <select><option value="">Pilih jenis</option><option>Sulit menjangkau decision maker</option><option>Keputusan pembelian terpusat di Jakarta</option><option>Perlu pendampingan PPK untuk presentasi</option><option>Perlu koordinasi lintas cabang untuk key account</option><option>Lainnya</option></select>
+        </div>
+        <div class="field"><label>Nama perusahaan / pelanggan terkait</label><input type="text" placeholder="Nama perusahaan yang dimaksud" /></div>
+        <div class="field"><label>Deskripsi kendala</label><textarea placeholder="Jelaskan secara spesifik..."></textarea></div>
+        <div class="field"><label>Support yang dibutuhkan dari PPK</label><textarea placeholder="Apa yang diharapkan dari PPK?"></textarea></div>
+        <div class="field">
+          <label>Prioritas</label>
+          <div class="prow">
+            <button class="pb" onclick="sp(this,'pt')">Tinggi</button>
+            <button class="pb" onclick="sp(this,'ps')">Sedang</button>
+            <button class="pb" onclick="sp(this,'pr')">Rendah</button>
+          </div>
+          <div class="sla-info" id="sla-7"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Materi & Alat Bantu Pemasaran (BARU) -->
+    <div class="ki">
+      <div class="kh" onclick="tog(this)">
+        <input type="checkbox" onclick="event.stopPropagation();chk(this)" />
+        <div class="kh-label">
+          <span class="kh-title">Materi & alat bantu pemasaran</span>
+          <span class="subbag-badge sb-promosi">Promosi</span>
+          <span class="new-badge">Baru</span>
+        </div>
+        <span class="chev">›</span>
+      </div>
+      <div class="kb">
+        <div class="field"><label>Jenis kendala</label>
+          <select><option value="">Pilih jenis</option><option>Kurang brosur / katalog produk</option><option>Kurang materi presentasi untuk klien</option><option>Kurang merchandise / promotional items</option><option>Materi pemasaran tidak up to date</option><option>Tidak ada materi dalam bahasa lokal / industri tertentu</option><option>Lainnya</option></select>
+        </div>
+        <div class="field"><label>Deskripsi kendala</label><textarea placeholder="Jelaskan secara spesifik, termasuk jenis materi yang dibutuhkan..."></textarea></div>
+        <div class="field"><label>Support yang dibutuhkan dari PPK</label><textarea placeholder="Apa yang diharapkan dari PPK?"></textarea></div>
+        <div class="field">
+          <label>Prioritas</label>
+          <div class="prow">
+            <button class="pb" onclick="sp(this,'pt')">Tinggi</button>
+            <button class="pb" onclick="sp(this,'ps')">Sedang</button>
+            <button class="pb" onclick="sp(this,'pr')">Rendah</button>
+          </div>
+          <div class="sla-info" id="sla-8"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Catatan -->
+  <div class="sec">
+    <div class="field">
+      <label>Catatan tambahan</label>
+      <textarea placeholder="Opsional — isi jika ada hal yang tidak tercakup di atas..."></textarea>
+    </div>
+  </div>
+
+  <button class="sub-btn">Kirim laporan</button>
+</div>
+
+<script>
+const SLA = { pt: { label: 'Tinggi', days: 7 }, ps: { label: 'Sedang', days: 14 }, pr: { label: 'Rendah', days: 30 } };
+
+function tog(h) {
+  const b = h.nextElementSibling;
+  const c = h.querySelector('.chev');
+  const cb = h.querySelector('input[type="checkbox"]');
+  const open = b.classList.contains('open');
+  if (!open) { b.classList.add('open'); c.style.transform='rotate(90deg)'; cb.checked=true; }
+  else { b.classList.remove('open'); c.style.transform=''; }
+}
+
+function chk(cb) {
+  const h = cb.closest('.kh');
+  const b = h.nextElementSibling;
+  const c = h.querySelector('.chev');
+  if (cb.checked) { b.classList.add('open'); c.style.transform='rotate(90deg)'; }
+  else { b.classList.remove('open'); c.style.transform=''; }
+}
+
+function sp(btn, cls) {
+  const prow = btn.closest('.prow');
+  prow.querySelectorAll('.pb').forEach(b => b.className='pb');
+  btn.classList.add(cls);
+  // Show SLA info
+  const slaEl = prow.nextElementSibling;
+  if (slaEl && slaEl.classList.contains('sla-info')) {
+    const s = SLA[cls];
+    slaEl.textContent = `⏱ Target tindak lanjut PPK: ${s.days} hari kerja (prioritas ${s.label.toLowerCase()})`;
+    slaEl.classList.add('visible');
+  }
+}
+</script>
+</body>
+</html>
